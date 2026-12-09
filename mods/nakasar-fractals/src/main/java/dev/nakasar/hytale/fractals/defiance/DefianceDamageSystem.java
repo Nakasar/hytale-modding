@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.hammer.Hammer;
 
 /**
@@ -30,7 +30,7 @@ public final class DefianceDamageSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override

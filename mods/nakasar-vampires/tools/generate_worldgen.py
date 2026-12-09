@@ -301,11 +301,18 @@ def prefab(path, seed, rotate=True, vanilla=False):
     return p
 
 
-def mesh(scale, jitter, seed, export=None):
+def mesh(scale, jitter, seed, export=None, y=GROUND_Y):
+    # Hytale 8.0 (serveur 0.8) a retiré Mesh2D (+ PointGenerator Mesh) : comme le vanilla converti, une grille carrée
+    # (SquareGrid2d, points en Y = 0) secouée (Jitter2d, en fraction de case), agrandie (Scaler) puis montée au sol
+    # (Offset Y = y, l'ancien PointsY, GROUND_Y par défaut).
     m = {
-        "Type": "Mesh2D",
-        "PointsY": GROUND_Y,
-        "PointGenerator": {"Type": "Mesh", "ScaleX": scale, "ScaleY": scale, "ScaleZ": scale, "Jitter": jitter, "Seed": seed},
+        "Type": "Offset",
+        "Offset": {"X": 0, "Y": y, "Z": 0},
+        "Positions": {
+            "Type": "Scaler",
+            "Scale": {"X": scale, "Y": scale, "Z": scale},
+            "Positions": {"Type": "Jitter2d", "Magnitude": jitter, "Seed": seed, "Positions": {"Type": "SquareGrid2d"}},
+        },
     }
     if export:
         m["ExportAs"] = export

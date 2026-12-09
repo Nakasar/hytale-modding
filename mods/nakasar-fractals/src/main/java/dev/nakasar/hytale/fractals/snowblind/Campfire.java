@@ -7,7 +7,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.arena.Carried;
 import dev.nakasar.hytale.fractals.arena.WorldBlocks;
 import dev.nakasar.hytale.fractals.combat.Spawns;
@@ -180,7 +180,7 @@ final class Campfire {
             if (ref == null) {
                 continue;
             }
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc != null) {
                 npc.setLeashPoint(fire);
             }

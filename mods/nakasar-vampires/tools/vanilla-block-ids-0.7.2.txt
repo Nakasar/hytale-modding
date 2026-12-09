@@ -4041,3 +4041,12 @@ VFX_Dungeon_Goblin_Leaking_Pipe
 VFX_Dungeon_Goblin_Smoke_Pipe_Small
 # Fluide des prefabs (Server/Item/Block/Fluids/Poison_Source.json, eau acide verte des prefabs gobelins), vu dans Assets.zip 0.7.2 le 19 octobre 2026 :
 Poison_Source
+# Ajoutés le 2026-12-09 : blocs nouveaux dans Assets.zip 0.8.0-pre.8 (Hytale 8.0).
+Deco_Penguin_Plush
+Plant_Crop_Mushroom_Block_Blue_Trunk_Full
+Plant_Crop_Mushroom_Block_Brown_Trunk_Full
+Plant_Crop_Mushroom_Block_Green_Trunk_Full
+Plant_Crop_Mushroom_Block_Purple_Trunk_Full
+Plant_Crop_Mushroom_Block_Red_Trunk_Full
+Plant_Crop_Mushroom_Block_White_Trunk_Full
+Plant_Crop_Mushroom_Block_Yellow_Trunk_Full

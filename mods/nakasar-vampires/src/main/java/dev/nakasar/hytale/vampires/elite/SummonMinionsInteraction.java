@@ -1,5 +1,6 @@
 package dev.nakasar.hytale.vampires.elite;
 
+import dev.nakasar.hytale.vampires.WorldTasks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -309,7 +310,7 @@ public class SummonMinionsInteraction extends SimpleInstantInteraction {
             store.ensureComponent(summoner, Invulnerable.getComponentType());
         }
         if (!watched) {
-            world.scheduleAfter(() -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
+            WorldTasks.after(world, () -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -344,14 +345,14 @@ public class SummonMinionsInteraction extends SimpleInstantInteraction {
         }
         long pulses = Math.max(1, Math.round(delay / 0.5f));
         for (long k = 0; k < pulses; k++) {
-            world.scheduleAfter(() -> {
+            WorldTasks.after(world, () -> {
                 Store<EntityStore> s = world.getEntityStore().getStore();
                 for (double[] spot : spots) {
                     ParticleUtil.spawnParticleEffect(delayParticle, new Vector3d(spot[0], center.y + 0.05, spot[1]), s);
                 }
             }, k * 500L, TimeUnit.MILLISECONDS);
         }
-        world.scheduleAfter(() -> {
+        WorldTasks.after(world, () -> {
             Store<EntityStore> s = world.getEntityStore().getStore();
             List<Ref<EntityStore>> minions = MINIONS.get(summoner);
             if (minions == null || !alive(summoner, s)) {
@@ -373,7 +374,7 @@ public class SummonMinionsInteraction extends SimpleInstantInteraction {
             }
         }, Math.round(delay * 1000), TimeUnit.MILLISECONDS);
         if (!watched) {
-            world.scheduleAfter(() -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
+            WorldTasks.after(world, () -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -526,7 +527,7 @@ public class SummonMinionsInteraction extends SimpleInstantInteraction {
                     ParticleUtil.spawnParticleEffect(SHIELD_GLOW, home.getPosition(), store);
                 }
             }
-            world.scheduleAfter(() -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
+            WorldTasks.after(world, () -> watch(world, summoner), POLL_MS, TimeUnit.MILLISECONDS);
             return;
         }
         MINIONS.remove(summoner);

@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.HealthRegenState;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.Set;
 
@@ -32,7 +32,7 @@ public final class NoRegenSystem extends EntityTickingSystem<EntityStore> {
     /** Rôles du mod Peuples d'Orbis, laissés à son propre {@code VillageNoRegenSystem}. */
     static final String PEUPLES_PREFIX = "Nakasar_Peuples_";
 
-    private static final Query<EntityStore> QUERY = Query.and(NPCEntity.getComponentType(), HealthRegenState.getComponentType());
+    private static final Query<EntityStore> QUERY = Query.and(NPCComponent.getComponentType(), HealthRegenState.getComponentType());
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static final Set<Dependency<EntityStore>> DEPENDENCIES = Set.of(
@@ -60,7 +60,7 @@ public final class NoRegenSystem extends EntityTickingSystem<EntityStore> {
         if (regen == null || !regen.isRegenEnabled()) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         String role = npc == null ? null : npc.getRoleName();
         if (role != null && role.startsWith(PEUPLES_PREFIX) && !isModWorld(store)) {
             return; // le mod Peuples d'Orbis règle lui-même ses PNJ (amicaux : régénération vanilla, hostiles : aucune)

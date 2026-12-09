@@ -398,8 +398,7 @@ def biome():
             {"Type": "Or", "Patterns": [wg.is_block(b) for b in ("Soil_Grass_Full", "Soil_Grass", "Soil_Grass_Deep")]}), 80)
 
     # Points de semis à mi-hauteur des îles : chacun cherche le premier gazon de sa colonne, de y = 250 à y = 90.
-    plant_points = wg.mesh(2.5, 0.5, "TowerPlants")
-    plant_points["PointsY"] = 170
+    plant_points = wg.mesh(2.5, 0.5, "TowerPlants", y=170)
     plants = wg.runtime(1, "Chunk", plant_points, wg.weighted_assignments("TowerPlantPick", 0.45, [
         (plant("Plant_Grass_Lush_Short"), 5.0), (plant("Plant_Grass_Lush"), 3.0), (plant("Plant_Flower_Common_Violet"), 0.6),
         (plant("Plant_Flower_Common_Lime"), 0.5), (plant("Plant_Flower_Orchid_Purple"), 0.3),

@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 /** Annonce au joueur les dégâts qu'il inflige au golem d'essai ({@link ObservatoryNpcSystem}), après réductions. */
 public final class TrialHitSystem extends DamageEventSystem {
@@ -23,7 +23,7 @@ public final class TrialHitSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -32,7 +32,7 @@ public final class TrialHitSystem extends DamageEventSystem {
         if (damage.isCancelled() || !(damage.getSource() instanceof Damage.EntitySource source) || source.getRef() == null) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || !ObservatoryNpcSystem.ROLE.equals(npc.getRoleName())) {
             return;
         }

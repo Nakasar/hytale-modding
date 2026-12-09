@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Foes;
 import dev.nakasar.hytale.fractals.combat.Telegraphs;
 
@@ -51,7 +51,7 @@ public final class HammerDamageSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -60,7 +60,7 @@ public final class HammerDamageSystem extends DamageEventSystem {
         if (damage.isCancelled() || damage.getAmount() <= 0f || Hammer.CARRIERS.isEmpty()) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         Ref<EntityStore> victim = chunk.getReferenceTo(index);
         if (npc == null || npc.getRoleName() != null && npc.getRoleName().startsWith(SEAL_ROLE) || !Foes.inGroup(victim, buffer)) {
             return;

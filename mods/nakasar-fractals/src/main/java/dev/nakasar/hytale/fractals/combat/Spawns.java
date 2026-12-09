@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.FractalsPlugin;
 import dev.nakasar.hytale.fractals.arena.Box;
 import dev.nakasar.hytale.fractals.boss.GroupHealth;
@@ -89,7 +89,7 @@ public final class Spawns {
      * avoir déjà lâché son butin ({@code NPCDamageSystems.DropDeathItems} ne le tire alors pas).
      */
     public static Ref<EntityStore> noLoot(Store<EntityStore> store, Ref<EntityStore> ref) {
-        NPCEntity npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null && npc.getRole() != null) {
             npc.getRole().setDeathItemsDropped();
         }
@@ -116,7 +116,7 @@ public final class Spawns {
     }
 
     public static String role(Store<EntityStore> store, Ref<EntityStore> ref) {
-        NPCEntity npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCComponent.getComponentType());
         return npc == null ? null : npc.getRoleName();
     }
 

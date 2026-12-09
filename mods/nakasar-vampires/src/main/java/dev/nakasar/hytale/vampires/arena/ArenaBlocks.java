@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.telegraph.TelegraphSystem;
 import dev.nakasar.hytale.vampires.telegraph.Telegraphs;
 import org.joml.Vector3d;
@@ -288,7 +288,7 @@ public final class ArenaBlocks {
                     out.add(player.getReference());
                 }
             }
-            store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
+            store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     TransformComponent transform = chunk.getComponent(i, TransformComponent.getComponentType());
                     if (transform != null && burns(transform.getPosition())) {

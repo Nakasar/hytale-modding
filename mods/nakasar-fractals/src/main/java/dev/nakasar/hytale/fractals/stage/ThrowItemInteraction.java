@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.arena.Carried;
 import dev.nakasar.hytale.fractals.arena.WorldBlocks;
 import dev.nakasar.hytale.fractals.combat.TelegraphSystem;
@@ -130,9 +130,9 @@ public class ThrowItemInteraction extends SimpleInstantInteraction {
         Set<String> wanted = Set.of(roles.split("\\s*,\\s*"));
         List<Ref<EntityStore>> refs = new ArrayList<>();
         List<Vector3d> positions = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 TransformComponent transform = chunk.getComponent(i, TransformComponent.getComponentType());
                 if (npc != null && transform != null && wanted.contains(npc.getRoleName())) {
                     refs.add(chunk.getReferenceTo(i));

@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import dev.nakasar.hytale.vampires.allegiance.Allegiances;
 import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
@@ -62,7 +62,7 @@ public final class PurifyingFireSystem extends DelayedEntitySystem<EntityStore> 
     private static final int BURN_EVERY = Math.round(1f / INTERVAL);
 
     private static final Query<EntityStore> QUERY =
-            Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType());
+            Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType());
 
     /** Nombre de passages consécutifs dans le rayon, par mort-vivant (système non parallèle). */
     private final Map<Ref<EntityStore>, Integer> exposure = new HashMap<>();

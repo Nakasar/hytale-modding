@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.FractalsPlugin;
 import dev.nakasar.hytale.fractals.combat.Telegraphs;
 import dev.nakasar.hytale.fractals.party.FractalCatalog;
@@ -101,9 +101,9 @@ public final class ObservatoryNpcSystem extends TickingSystem<EntityStore> {
     /** PNJ du monde dont le rôle est dans `roles`, par rôle (un parcours des PNJ pour tous). */
     private static Map<String, Ref<EntityStore>> findAll(Store<EntityStore> store, Set<String> roles) {
         Map<String, Ref<EntityStore>> found = new HashMap<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && roles.contains(npc.getRoleName())) {
                     found.putIfAbsent(npc.getRoleName(), chunk.getReferenceTo(i));
                 }
@@ -115,9 +115,9 @@ public final class ObservatoryNpcSystem extends TickingSystem<EntityStore> {
     /** PNJ de rôle `role` du monde, ou null. */
     static Ref<EntityStore> find(Store<EntityStore> store, String role) {
         Ref<EntityStore>[] found = new Ref[1];
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size() && found[0] == null; i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && role.equals(npc.getRoleName())) {
                     found[0] = chunk.getReferenceTo(i);
                 }

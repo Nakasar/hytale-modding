@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import dev.nakasar.hytale.vampires.telegraph.Telegraphs;
@@ -167,9 +167,9 @@ public final class TransmutationSystem extends TickingSystem<EntityStore> {
     private static void step(World world, float dt) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Ref<EntityStore>> golems = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && ROLE.equals(npc.getRoleName())) {
                     golems.add(chunk.getReferenceTo(i));
                 }
@@ -423,7 +423,7 @@ public final class TransmutationSystem extends TickingSystem<EntityStore> {
         Ref<EntityStore> spirit = spawned.first();
         // Jamais sauvegardé : le combat repose tout au rechargement de l'instance.
         store.ensureAndGetComponent(spirit, EntityStore.REGISTRY.getNonSerializedComponentType());
-        NPCEntity npc = store.getComponent(spirit, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(spirit, NPCComponent.getComponentType());
         if (npc != null) {
             npc.setLeashPoint(at);
         }
@@ -442,7 +442,7 @@ public final class TransmutationSystem extends TickingSystem<EntityStore> {
             if (position.y() >= center.y() - 0.5 && horizontal(position, center) <= TowerLayout.TRANS_ARENA_RADIUS + 1) {
                 continue;
             }
-            NPCEntity npc = store.getComponent(spirit, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(spirit, NPCComponent.getComponentType());
             Vector3d leash = npc == null ? null : npc.getLeashPoint();
             if (leash != null) {
                 store.putComponent(spirit, Teleport.getComponentType(), new Teleport(new Vector3d(leash), new Rotation3f()));

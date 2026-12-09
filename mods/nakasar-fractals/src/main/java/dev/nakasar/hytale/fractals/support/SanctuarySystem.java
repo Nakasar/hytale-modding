@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.entity.entities.ProjectileComponent;
 import com.hypixel.hytale.server.core.modules.projectile.event.ProjectileLaunchEvent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Spawns;
 import dev.nakasar.hytale.fractals.combat.TelegraphSystem;
 import dev.nakasar.hytale.fractals.combat.Telegraphs;
@@ -75,7 +75,7 @@ public final class SanctuarySystem {
         if (shooter == null || !shooter.isValid() || projectile == null) {
             return;
         }
-        NPCEntity npc = buffer.getComponent(shooter, NPCEntity.getComponentType());
+        NPCComponent npc = buffer.getComponent(shooter, NPCComponent.getComponentType());
         if (npc == null || Support.immune(store, shooter)) {
             return;
         }
@@ -98,7 +98,7 @@ public final class SanctuarySystem {
 
         @Override
         public Query<EntityStore> getQuery() {
-            return NPCEntity.getComponentType();
+            return NPCComponent.getComponentType();
         }
 
         @Override

@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
 
@@ -57,7 +57,7 @@ public final class MinionShieldSystem extends DamageEventSystem {
 
     /** Vrai si l'entité est un boss protégé par ses serviteurs. */
     static boolean isShielded(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(ref, NPCComponent.getComponentType());
         return npc != null && SHIELDS.containsKey(npc.getRoleName());
     }
 
@@ -68,13 +68,13 @@ public final class MinionShieldSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
     public void handle(int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store,
                        CommandBuffer<EntityStore> buffer, Damage damage) {
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         SummonMinionsInteraction firstWave = npc == null ? null : SHIELDS.get(npc.getRoleName());
         if (firstWave == null) {
             return;

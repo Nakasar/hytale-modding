@@ -1,5 +1,6 @@
 package dev.nakasar.hytale.vampires.arena;
 
+import dev.nakasar.hytale.vampires.WorldTasks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -93,7 +94,7 @@ public class AlarmBellInteraction extends SimpleInstantInteraction {
             Store<EntityStore> store = world.getEntityStore().getStore();
             // Trois coups de cloche, puis les gardes accourent.
             for (int k = 0; k < 3; k++) {
-                world.scheduleAfter(() -> Telegraphs.sound(world.getEntityStore().getStore(), RING_SOUND, bellAt), k * 400L, TimeUnit.MILLISECONDS);
+                WorldTasks.after(world, () -> Telegraphs.sound(world.getEntityStore().getStore(), RING_SOUND, bellAt), k * 400L, TimeUnit.MILLISECONDS);
             }
             Telegraphs.particle(store, RING_PARTICLE, new Vector3d(bellAt.x(), bell.y + 0.1, bellAt.z()), 1.2f);
             SummonMinionsInteraction.summonNow(wave, world, captain, center);

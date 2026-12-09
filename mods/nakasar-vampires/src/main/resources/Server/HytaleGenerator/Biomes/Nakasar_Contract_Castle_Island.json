@@ -1858,15 +1858,27 @@
                       }
                     ],
                     "Positions": {
-                      "Type": "Mesh2D",
-                      "PointsY": 81,
-                      "PointGenerator": {
-                        "Type": "Mesh",
-                        "ScaleX": 6.5,
-                        "ScaleY": 6.5,
-                        "ScaleZ": 6.5,
-                        "Jitter": 0.45,
-                        "Seed": "Woods"
+                      "Type": "Offset",
+                      "Offset": {
+                        "X": 0,
+                        "Y": 81,
+                        "Z": 0
+                      },
+                      "Positions": {
+                        "Type": "Scaler",
+                        "Scale": {
+                          "X": 6.5,
+                          "Y": 6.5,
+                          "Z": 6.5
+                        },
+                        "Positions": {
+                          "Type": "Jitter2d",
+                          "Magnitude": 0.45,
+                          "Seed": "Woods",
+                          "Positions": {
+                            "Type": "SquareGrid2d"
+                          }
+                        }
                       }
                     }
                   }
@@ -3239,15 +3251,27 @@
                       }
                     ],
                     "Positions": {
-                      "Type": "Mesh2D",
-                      "PointsY": 81,
-                      "PointGenerator": {
-                        "Type": "Mesh",
-                        "ScaleX": 10.0,
-                        "ScaleY": 10.0,
-                        "ScaleZ": 10.0,
-                        "Jitter": 0.45,
-                        "Seed": "Trees"
+                      "Type": "Offset",
+                      "Offset": {
+                        "X": 0,
+                        "Y": 81,
+                        "Z": 0
+                      },
+                      "Positions": {
+                        "Type": "Scaler",
+                        "Scale": {
+                          "X": 10.0,
+                          "Y": 10.0,
+                          "Z": 10.0
+                        },
+                        "Positions": {
+                          "Type": "Jitter2d",
+                          "Magnitude": 0.45,
+                          "Seed": "Trees",
+                          "Positions": {
+                            "Type": "SquareGrid2d"
+                          }
+                        }
                       }
                     }
                   }
@@ -4160,15 +4184,27 @@
                     }
                   ],
                   "Positions": {
-                    "Type": "Mesh2D",
-                    "PointsY": 81,
-                    "PointGenerator": {
-                      "Type": "Mesh",
-                      "ScaleX": 30.0,
-                      "ScaleY": 30.0,
-                      "ScaleZ": 30.0,
-                      "Jitter": 0.45,
-                      "Seed": "Decor"
+                    "Type": "Offset",
+                    "Offset": {
+                      "X": 0,
+                      "Y": 81,
+                      "Z": 0
+                    },
+                    "Positions": {
+                      "Type": "Scaler",
+                      "Scale": {
+                        "X": 30.0,
+                        "Y": 30.0,
+                        "Z": 30.0
+                      },
+                      "Positions": {
+                        "Type": "Jitter2d",
+                        "Magnitude": 0.45,
+                        "Seed": "Decor",
+                        "Positions": {
+                          "Type": "SquareGrid2d"
+                        }
+                      }
                     }
                   }
                 }
@@ -4490,15 +4526,27 @@
         "PropDistribution": {
           "Type": "Positions",
           "Positions": {
-            "Type": "Mesh2D",
-            "PointsY": 81,
-            "PointGenerator": {
-              "Type": "Mesh",
-              "ScaleX": 3.0,
-              "ScaleY": 3.0,
-              "ScaleZ": 3.0,
-              "Jitter": 0.5,
-              "Seed": "Plants"
+            "Type": "Offset",
+            "Offset": {
+              "X": 0,
+              "Y": 81,
+              "Z": 0
+            },
+            "Positions": {
+              "Type": "Scaler",
+              "Scale": {
+                "X": 3.0,
+                "Y": 3.0,
+                "Z": 3.0
+              },
+              "Positions": {
+                "Type": "Jitter2d",
+                "Magnitude": 0.5,
+                "Seed": "Plants",
+                "Positions": {
+                  "Type": "SquareGrid2d"
+                }
+              }
             }
           }
         },

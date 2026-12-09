@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import org.joml.Vector3d;
 
@@ -98,7 +98,7 @@ public final class BossBarSystem extends TickingSystem<EntityStore> {
 
         List<Elite> engaged = new ArrayList<>();
         BiConsumer<ArchetypeChunk<EntityStore>, CommandBuffer<EntityStore>> collector = (chunk, buffer) -> collect(chunk, store, engaged);
-        store.forEachChunk(NPCEntity.getComponentType(), collector);
+        store.forEachChunk(NPCComponent.getComponentType(), collector);
 
         for (PlayerRef player : players) {
             Ref<EntityStore> ref = player.getReference();
@@ -121,7 +121,7 @@ public final class BossBarSystem extends TickingSystem<EntityStore> {
 
     private static void collect(ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, List<Elite> engaged) {
         for (int i = 0; i < chunk.size(); i++) {
-            NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+            NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
             String role = npc == null ? null : npc.getRoleName();
             if (role == null || !ELITES.contains(role)) {
                 continue;
@@ -165,12 +165,12 @@ public final class BossBarSystem extends TickingSystem<EntityStore> {
             return;
         }
         if (before != null) {
-            player.getPacketHandler().writeNoCache(new UpdateBossBar(before.networkId(), null, true, false));
+            player.getPacketHandler().writeNoCache(new UpdateBossBar(before.networkId(), null, true, false, null));
             SHOWN.remove(uuid);
         }
         if (elite != null) {
             player.getPacketHandler().writeNoCache(new UpdateBossBar(elite.networkId(),
-                    Message.translation(elite.nameKey()).getFormattedMessage(), false, false));
+                    Message.translation(elite.nameKey()).getFormattedMessage(), false, false, null));
             SHOWN.put(uuid, new Shown(world, elite.networkId(), player));
         }
     }
