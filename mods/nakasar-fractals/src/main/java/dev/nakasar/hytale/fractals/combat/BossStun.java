@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.FractalsPlugin;
 import dev.nakasar.hytale.fractals.combat.TelegraphSystem;
 import dev.nakasar.hytale.fractals.combat.Telegraphs;
@@ -143,7 +143,7 @@ public final class BossStun {
         }
 
         private static void unfreeze(Holder<EntityStore> holder) {
-            NPCEntity npc = holder.getComponent(NPCEntity.getComponentType());
+            NPCComponent npc = holder.getComponent(NPCComponent.getComponentType());
             if (npc != null && npc.getRoleName() != null && npc.getRoleName().startsWith(ROLE_PREFIX)) {
                 holder.tryRemoveComponent(Frozen.getComponentType());
             }

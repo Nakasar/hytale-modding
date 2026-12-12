@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Delayed;
 import dev.nakasar.hytale.fractals.combat.Foes;
 import dev.nakasar.hytale.fractals.combat.Hurt;
@@ -300,9 +300,9 @@ public final class InstabilitySystem extends TickingSystem<EntityStore> {
     private static List<Vector3d> foePositions(Store<EntityStore> store) {
         List<Vector3d> out = new ArrayList<>();
         List<Ref<EntityStore>> refs = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 TransformComponent transform = chunk.getComponent(i, TransformComponent.getComponentType());
                 if (npc != null && transform != null && !Instabilities.isExempt(npc.getRoleName()) && !BIRD.equals(npc.getRoleName())) {
                     refs.add(chunk.getReferenceTo(i));

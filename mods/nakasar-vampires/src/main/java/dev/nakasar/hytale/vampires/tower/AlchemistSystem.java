@@ -38,7 +38,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import dev.nakasar.hytale.vampires.telegraph.Telegraphs;
@@ -257,9 +257,9 @@ public final class AlchemistSystem extends TickingSystem<EntityStore> {
     private static void step(World world, float dt) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Ref<EntityStore>> bosses = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && ROLE.equals(npc.getRoleName())) {
                     bosses.add(chunk.getReferenceTo(i));
                 }

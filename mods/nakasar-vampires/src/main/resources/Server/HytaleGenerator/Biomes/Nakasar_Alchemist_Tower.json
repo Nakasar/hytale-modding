@@ -12609,15 +12609,27 @@
         "PropDistribution": {
           "Type": "Positions",
           "Positions": {
-            "Type": "Mesh2D",
-            "PointsY": 170,
-            "PointGenerator": {
-              "Type": "Mesh",
-              "ScaleX": 2.5,
-              "ScaleY": 2.5,
-              "ScaleZ": 2.5,
-              "Jitter": 0.5,
-              "Seed": "TowerPlants"
+            "Type": "Offset",
+            "Offset": {
+              "X": 0,
+              "Y": 170,
+              "Z": 0
+            },
+            "Positions": {
+              "Type": "Scaler",
+              "Scale": {
+                "X": 2.5,
+                "Y": 2.5,
+                "Z": 2.5
+              },
+              "Positions": {
+                "Type": "Jitter2d",
+                "Magnitude": 0.5,
+                "Seed": "TowerPlants",
+                "Positions": {
+                  "Type": "SquareGrid2d"
+                }
+              }
             }
           }
         },

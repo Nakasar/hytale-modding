@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
@@ -67,9 +67,9 @@ public class HealFoesInteraction extends SimpleInstantInteraction {
             Telegraphs.particle(store, particle, new Vector3d(center).add(0, 0.2, 0), 1f);
         }
         List<Ref<EntityStore>> near = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 TransformComponent transform = chunk.getComponent(i, TransformComponent.getComponentType());
                 String role = npc == null ? null : npc.getRoleName();
                 if (transform != null && (role == null || !role.startsWith(SEAL_ROLE)) && !BOSS_ROLE.equals(role)

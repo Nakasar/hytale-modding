@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.hammer.Hammer;
 
 import java.util.Set;
@@ -73,7 +73,7 @@ public final class CliffsideDamageFilter extends DamageEventSystem {
         if (attacker != null && !attacker.isValid()) {
             attacker = null;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         String role = npc == null ? null : npc.getRoleName();
         if (Cliffside.isSeal(role)) {
             damage.setCancelled(true);
@@ -97,7 +97,7 @@ public final class CliffsideDamageFilter extends DamageEventSystem {
             damage.setAmount(damage.getAmount() * WEAK_FACTOR);
         }
         if (buffer.getComponent(victim, PlayerRef.getComponentType()) != null) {
-            NPCEntity source = buffer.getComponent(attacker, NPCEntity.getComponentType());
+            NPCComponent source = buffer.getComponent(attacker, NPCComponent.getComponentType());
             if (source != null && Archdiviner.ROLE.equals(source.getRoleName()) && Cliffside.state(world).boss.demon) {
                 damage.setAmount(damage.getAmount() * DEMON_FACTOR);
             }

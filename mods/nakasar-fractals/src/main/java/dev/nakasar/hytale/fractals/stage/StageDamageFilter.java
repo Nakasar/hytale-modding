@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Foes;
 import dev.nakasar.hytale.fractals.combat.HitShield;
 import dev.nakasar.hytale.fractals.instability.Instabilities;
@@ -74,7 +74,7 @@ public final class StageDamageFilter extends DamageEventSystem {
         if (HitShield.absorb(world, store, victim, byPlayer, damage)) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         FractalStage stage = Stages.of(world);
         if (stage != null) {
             stage.filter(world, store, buffer, victim, npc == null ? null : npc.getRoleName(), attacker, damage);

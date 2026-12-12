@@ -1,5 +1,6 @@
 package dev.nakasar.hytale.vampires.rune;
 
+import dev.nakasar.hytale.vampires.WorldTasks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -14,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.data.AbilityAttributeBinding;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -67,7 +68,7 @@ public class RootNpcInteraction extends SimpleInstantInteraction implements Abil
         if (buffer == null || target == null || !target.isValid()) {
             return;
         }
-        NPCEntity npc = buffer.getComponent(target, NPCEntity.getComponentType());
+        NPCComponent npc = buffer.getComponent(target, NPCComponent.getComponentType());
         if (npc == null) {
             return; // joueur ou autre entité : l'effet de statut s'en charge
         }
@@ -90,8 +91,8 @@ public class RootNpcInteraction extends SimpleInstantInteraction implements Abil
         buffer.ensureAndGetComponent(target, Frozen.getComponentType());
 
         long delayMs = (long) Math.ceil(seconds * 1000) + 50;
-        // scheduleAfter exécute déjà la tâche sur le thread du monde.
-        world.scheduleAfter(() -> unfreeze(world, target), delayMs, TimeUnit.MILLISECONDS);
+        // WorldTasks.after exécute déjà la tâche sur le thread du monde.
+        WorldTasks.after(world, () -> unfreeze(world, target), delayMs, TimeUnit.MILLISECONDS);
     }
 
     @Override

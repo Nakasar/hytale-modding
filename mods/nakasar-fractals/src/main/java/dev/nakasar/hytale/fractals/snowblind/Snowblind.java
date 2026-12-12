@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.arena.Carried;
 import dev.nakasar.hytale.fractals.arena.FractalItemsSystem;
 import dev.nakasar.hytale.fractals.arena.Gates;
@@ -376,7 +376,7 @@ public final class Snowblind implements FractalStage {
         if (attacker == null) {
             return;
         }
-        NPCEntity npc = buffer.getComponent(attacker, NPCEntity.getComponentType());
+        NPCComponent npc = buffer.getComponent(attacker, NPCComponent.getComponentType());
         int physical = DamageCause.getAssetMap().getIndexOrDefault("Physical", Integer.MIN_VALUE);
         if (npc == null || !SHAMAN.equals(npc.getRoleName()) || damage.getDamageCauseIndex() != physical) {
             return;

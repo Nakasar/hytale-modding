@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.entity.Frozen;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import dev.nakasar.hytale.vampires.telegraph.TelegraphSystem;
 import dev.nakasar.hytale.vampires.telegraph.Telegraphs;
@@ -106,7 +106,7 @@ public final class EliteStun {
         }
 
         private static void unfreeze(Holder<EntityStore> holder) {
-            NPCEntity npc = holder.getComponent(NPCEntity.getComponentType());
+            NPCComponent npc = holder.getComponent(NPCComponent.getComponentType());
             if (npc != null && ROLES.contains(npc.getRoleName())) {
                 holder.tryRemoveComponent(Frozen.getComponentType());
             }

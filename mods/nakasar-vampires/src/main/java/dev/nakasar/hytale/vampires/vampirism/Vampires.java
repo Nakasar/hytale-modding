@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import dev.nakasar.hytale.vampires.allegiance.Allegiances;
 import dev.nakasar.hytale.vampires.purifying.PurifyingFireSystem;
@@ -50,7 +50,7 @@ public final class Vampires {
         if (accessor.getComponent(ref, Player.getComponentType()) != null) {
             return !isVampire(ref, accessor);
         }
-        if (accessor.getComponent(ref, NPCEntity.getComponentType()) == null) {
+        if (accessor.getComponent(ref, NPCComponent.getComponentType()) == null) {
             return false;
         }
         return !Allegiances.inGroup(ref, PurifyingFireSystem.UNDEAD_GROUP, accessor)

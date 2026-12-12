@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.ArrayList;
@@ -55,9 +55,9 @@ public final class FlyerGuardSystem extends TickingSystem<EntityStore> {
     private static void step(World world) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Ref<EntityStore>> flyers = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && isFlyer(npc.getRoleName())) {
                     flyers.add(chunk.getReferenceTo(i));
                 }
@@ -87,7 +87,7 @@ public final class FlyerGuardSystem extends TickingSystem<EntityStore> {
                 }
             }
             if (target == null) {
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 Vector3d leash = npc == null ? null : npc.getLeashPoint();
                 if (leash == null) {
                     continue;

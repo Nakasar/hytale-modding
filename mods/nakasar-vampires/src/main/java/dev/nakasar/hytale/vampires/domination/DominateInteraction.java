@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.dat
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
@@ -150,7 +150,7 @@ public class DominateInteraction extends SimpleInstantInteraction implements Abi
     }
 
     private static boolean isNpc(Ref<EntityStore> ref, CommandBuffer<EntityStore> buffer) {
-        return ref != null && ref.isValid() && buffer.getComponent(ref, NPCEntity.getComponentType()) != null;
+        return ref != null && ref.isValid() && buffer.getComponent(ref, NPCComponent.getComponentType()) != null;
     }
 
     /** L'entité la plus proche dans l'axe du regard, si aucun bloc ne s'interpose avant elle. */

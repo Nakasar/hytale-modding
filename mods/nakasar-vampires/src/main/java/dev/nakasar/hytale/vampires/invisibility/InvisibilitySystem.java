@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import org.joml.Vector3d;
 
@@ -159,7 +159,7 @@ public final class InvisibilitySystem extends EntityTickingSystem<EntityStore> {
 
         @Override
         public Query<EntityStore> getQuery() {
-            return Query.and(NPCEntity.getComponentType(), MarkedEntitySupport.getComponentType());
+            return Query.and(NPCComponent.getComponentType(), MarkedEntitySupport.getComponentType());
         }
 
         @Override

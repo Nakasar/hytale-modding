@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import it.unimi.dsi.fastutil.Pair;
@@ -175,9 +175,9 @@ public final class ChimeraSystem extends TickingSystem<EntityStore> {
     private static void step(World world, float dt) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Ref<EntityStore>> chimeras = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc != null && ROLE.equals(npc.getRoleName())) {
                     chimeras.add(chunk.getReferenceTo(i));
                 }
@@ -386,7 +386,7 @@ public final class ChimeraSystem extends TickingSystem<EntityStore> {
                 carrier.nextGlow = now + seconds(GLOW_SECONDS);
                 TowerFx.particle(store, PARTICLE_BUCKET, new Vector3d(position).add(0, 1.1, 0), 1f);
             }
-            NPCEntity npc = store.getComponent(carrier.ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(carrier.ref, NPCComponent.getComponentType());
             if (npc != null) {
                 // Le rôle du porteur va vers son point d'attache : la margelle, du côté de son bassin.
                 npc.setLeashPoint(rim(position));

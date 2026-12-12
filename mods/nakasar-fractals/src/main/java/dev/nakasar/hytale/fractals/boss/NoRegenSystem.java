@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.HealthRegenState;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.party.FractalCatalog;
 
 import java.util.Collections;
@@ -30,7 +30,7 @@ import java.util.WeakHashMap;
  */
 public final class NoRegenSystem extends EntityTickingSystem<EntityStore> {
 
-    private static final Query<EntityStore> QUERY = Query.and(NPCEntity.getComponentType(), HealthRegenState.getComponentType());
+    private static final Query<EntityStore> QUERY = Query.and(NPCComponent.getComponentType(), HealthRegenState.getComponentType());
 
     /** Monde de fractale ou non, retenu par monde (la config d'instance ne change pas) : pas de recherche à chaque tick. */
     private static final Map<World, Boolean> FRACTAL_WORLDS = Collections.synchronizedMap(new WeakHashMap<>());

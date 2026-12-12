@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Telegraphs;
 import dev.nakasar.hytale.fractals.potion.MistPotionDamageFilter;
 import dev.nakasar.hytale.fractals.progress.Agony;
@@ -105,7 +105,7 @@ public final class SupportDamageFilter extends DamageEventSystem {
 
         // Égide : seulement un coup direct d'un PNJ.
         boolean direct = damage.getSource() instanceof Damage.EntitySource && attacker != null && attacker.isValid()
-                && buffer.getComponent(attacker, NPCEntity.getComponentType()) != null && !agony;
+                && buffer.getComponent(attacker, NPCComponent.getComponentType()) != null && !agony;
         if (direct && SupportStates.active(SupportStates.AEGIS, victim, now)) {
             SupportStates.AEGIS.remove(victim);
             damage.setCancelled(true);

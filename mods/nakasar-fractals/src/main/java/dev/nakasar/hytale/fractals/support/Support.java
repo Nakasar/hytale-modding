@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.FractalsPlugin;
 import dev.nakasar.hytale.fractals.arena.Moves;
 import dev.nakasar.hytale.fractals.arena.WorldBlocks;
@@ -112,9 +112,9 @@ public final class Support {
     public static List<Ref<EntityStore>> foes(World world, Store<EntityStore> store) {
         boolean fractal = FractalCatalog.fractalOf(world) != null;
         List<Ref<EntityStore>> candidates = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> b) -> {
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 String role = npc == null ? null : npc.getRoleName();
                 if (role != null && !NEUTRAL.contains(role)) {
                     candidates.add(chunk.getReferenceTo(i));
@@ -207,7 +207,7 @@ public final class Support {
 
     /** Soigne un joueur de `amount` PV (jamais un PNJ). */
     public static void heal(Store<EntityStore> store, Ref<EntityStore> ref, float amount) {
-        if (amount <= 0 || ref == null || !ref.isValid() || store.getComponent(ref, NPCEntity.getComponentType()) != null
+        if (amount <= 0 || ref == null || !ref.isValid() || store.getComponent(ref, NPCComponent.getComponentType()) != null
                 || store.getComponent(ref, PlayerRef.getComponentType()) == null) {
             return;
         }

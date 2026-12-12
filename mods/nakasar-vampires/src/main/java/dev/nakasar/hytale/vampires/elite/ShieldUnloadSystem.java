@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.HolderSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.Invulnerable;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.tower.AlchemistSystem;
 import dev.nakasar.hytale.vampires.tower.ChimeraSystem;
 
@@ -40,7 +40,7 @@ public final class ShieldUnloadSystem extends HolderSystem<EntityStore> {
     }
 
     private static void unshield(Holder<EntityStore> holder) {
-        NPCEntity npc = holder.getComponent(NPCEntity.getComponentType());
+        NPCComponent npc = holder.getComponent(NPCComponent.getComponentType());
         if (npc != null && (MinionShieldSystem.SHIELDS.containsKey(npc.getRoleName())
                 || ChimeraSystem.ROLE.equals(npc.getRoleName()) || AlchemistSystem.ROLE.equals(npc.getRoleName()))) {
             holder.tryRemoveComponent(Invulnerable.getComponentType());

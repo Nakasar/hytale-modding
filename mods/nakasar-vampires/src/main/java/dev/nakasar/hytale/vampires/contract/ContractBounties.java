@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 
 import java.util.Collections;
@@ -61,7 +61,7 @@ public final class ContractBounties extends DeathSystems.OnDeathSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -77,7 +77,7 @@ public final class ContractBounties extends DeathSystems.OnDeathSystem {
         }
         String contract = portalId.substring(PORTAL_PREFIX.length());
         String targetRole = TARGETS.get(contract);
-        NPCEntity npc = buffer.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = buffer.getComponent(ref, NPCComponent.getComponentType());
         TransformComponent transform = buffer.getComponent(ref, TransformComponent.getComponentType());
         if (targetRole == null || npc == null || transform == null || !targetRole.equals(npc.getRoleName())) {
             return;

@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.system.tick.TickingSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.Invulnerable;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.boss.BossBarSystem;
 
 import java.util.Collections;
@@ -52,7 +52,7 @@ public final class StageShieldSystem extends TickingSystem<EntityStore> {
         BiConsumer<ArchetypeChunk<EntityStore>, CommandBuffer<EntityStore>> visit = (chunk, buffer) -> {
             boolean has = chunk.getArchetype().contains(Invulnerable.getComponentType());
             for (int i = 0; i < chunk.size(); i++) {
-                NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                 String role = npc == null ? null : npc.getRoleName();
                 if (!BossBarSystem.isElite(role)) {
                     continue;
@@ -67,6 +67,6 @@ public final class StageShieldSystem extends TickingSystem<EntityStore> {
                 }
             }
         };
-        store.forEachChunk(NPCEntity.getComponentType(), visit);
+        store.forEachChunk(NPCComponent.getComponentType(), visit);
     }
 }

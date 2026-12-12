@@ -4,7 +4,7 @@ import com.hypixel.hytale.builtin.tagset.config.NPCGroup;
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 
 /**
@@ -26,7 +26,7 @@ public final class Foes {
 
     /** Vrai si l'entité est un PNJ du groupe {@value #GROUP} (faux si le groupe n'est pas chargé). */
     public static boolean inGroup(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        if (ref == null || !ref.isValid() || accessor.getComponent(ref, NPCEntity.getComponentType()) == null) {
+        if (ref == null || !ref.isValid() || accessor.getComponent(ref, NPCComponent.getComponentType()) == null) {
             return false;
         }
         int group = NPCGroup.getAssetMap().getIndexOrDefault(GROUP, Integer.MIN_VALUE);

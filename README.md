@@ -1,6 +1,6 @@
 # hytale-modding
 
-Mods pour **Hytale** (serveur `0.7.x`, « Update 7 »), développés par Nakasar.
+Mods pour **Hytale** (serveur `0.8.1`, Hytale 8.0 ; passage depuis 0.7 : [docs/migration-0.8.0.md](docs/migration-0.8.0.md)), développés par Nakasar.
 
 Deux mods dans ce dépôt, chacun avec son dossier de documentation, et un troisième dans son propre dépôt :
 
@@ -260,11 +260,11 @@ Création de PNJ (rôles, IA, modèles, apparitions) : [docs/npc-0.7.2.md](docs/
 
 ## Prérequis
 
-- **JDK 25** (les classes du serveur 0.7.2 sont compilées en Java 25). Le build utilise une
+- **JDK 25** (les classes du serveur sont compilées en Java 25). Le build utilise une
   *toolchain* Gradle : si aucun JDK 25 n'est installé, le plugin `foojay-resolver` le télécharge.
 - Rien d'autre : le wrapper Gradle (`./gradlew`) télécharge Gradle 9.8.1, et l'artefact serveur
-  `com.hypixel.hytale:Server:0.7.7` vient du Maven officiel `https://maven.hytale.com/release` (0.7.2 n'y est plus
-  publié depuis novembre 2026 : `hytale_version` dans `gradle.properties`).
+  `com.hypixel.hytale:Server:0.8.1` vient du Maven officiel `https://maven.hytale.com/release`
+  (`hytale_version` dans `gradle.properties` ; les pre-releases sont sur `https://maven.hytale.com/pre-release`).
 
 ## Construire
 

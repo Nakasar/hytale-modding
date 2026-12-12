@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.combat.Foes;
 import dev.nakasar.hytale.fractals.instability.Instabilities;
 import dev.nakasar.hytale.fractals.party.FractalCatalog;
@@ -42,7 +42,7 @@ public final class FoeDeathSystem extends DamageEventSystem {
 
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class FoeDeathSystem extends DamageEventSystem {
         EntityStatMap stats = chunk.getComponent(index, EntityStatMap.getComponentType());
         EntityStatValue health = stats == null ? null : stats.get(DefaultEntityStatTypes.getHealth());
         TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         Ref<EntityStore> victim = chunk.getReferenceTo(index);
         if (health == null || transform == null || npc == null || health.get() > health.getMin()
                 || !Foes.inGroup(victim, buffer) || !REPORTED.add(victim)) {

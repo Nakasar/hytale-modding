@@ -11,7 +11,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.Steering;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.systems.AvoidanceSystem;
@@ -33,7 +33,7 @@ import java.util.Set;
 public final class SupportSteeringSystem extends EntityTickingSystem<EntityStore> {
 
     private static final Query<EntityStore> QUERY =
-            Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType());
+            Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType());
     private static final Set<Dependency<EntityStore>> DEPENDENCIES = Set.of(
             new SystemDependency<>(Order.AFTER, AvoidanceSystem.class),
             new SystemDependency<>(Order.BEFORE, SteeringSystem.class));
@@ -77,7 +77,7 @@ public final class SupportSteeringSystem extends EntityTickingSystem<EntityStore
         if (slow <= 0f && fear == null) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         Role role = npc == null ? null : npc.getRole();
         if (role == null) {
             return;

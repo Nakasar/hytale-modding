@@ -1,5 +1,6 @@
 package dev.nakasar.hytale.vampires.pumpkin;
 
+import dev.nakasar.hytale.vampires.WorldTasks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -23,7 +24,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.npc.INonPlayerCharacter;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.VampiresPlugin;
 import dev.nakasar.hytale.vampires.allegiance.Allegiances;
 import it.unimi.dsi.fastutil.Pair;
@@ -111,7 +112,7 @@ public class RootTrapInteraction extends SimpleInstantInteraction {
         Vector3d feet = new Vector3d(transform.getPosition());
         Rotation3f rotation = new Rotation3f(transform.getRotation());
         boolean player = buffer.getComponent(victim, Player.getComponentType()) != null;
-        if (!player && buffer.getComponent(victim, NPCEntity.getComponentType()) == null) {
+        if (!player && buffer.getComponent(victim, NPCComponent.getComponentType()) == null) {
             return; // ni joueur ni PNJ (objet au sol, projectile…)
         }
         World world = buffer.getExternalData().getWorld();
@@ -151,7 +152,7 @@ public class RootTrapInteraction extends SimpleInstantInteraction {
         hold(store, victim, trap);
         VampiresPlugin.get().getLogger().atInfo().log("%s : %s retenu par une vrille (%s)", TYPE_ID,
                 player ? "joueur" : "PNJ", trap.effect() != null || !player ? "immobilisé" : "effet introuvable, pas immobilisé");
-        world.scheduleAfter(() -> watch(world, victim), POLL_MS, TimeUnit.MILLISECONDS);
+        WorldTasks.after(world, () -> watch(world, victim), POLL_MS, TimeUnit.MILLISECONDS);
     }
 
     /** (Re)pose l'immobilisation : effet court pour un joueur, gel pour un PNJ s'il n'est plus gelé. */
@@ -183,7 +184,7 @@ public class RootTrapInteraction extends SimpleInstantInteraction {
         boolean expired = System.nanoTime() >= trap.deadline();
         if (tendrilAlive && alive(victim, store) && !expired) {
             hold(store, victim, trap);
-            world.scheduleAfter(() -> watch(world, victim), POLL_MS, TimeUnit.MILLISECONDS);
+            WorldTasks.after(world, () -> watch(world, victim), POLL_MS, TimeUnit.MILLISECONDS);
             return;
         }
         TRAPS.remove(victim);
@@ -216,7 +217,7 @@ public class RootTrapInteraction extends SimpleInstantInteraction {
     }
 
     private boolean isTendril(Ref<EntityStore> ref, CommandBuffer<EntityStore> buffer) {
-        NPCEntity npc = buffer.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = buffer.getComponent(ref, NPCComponent.getComponentType());
         return npc != null && tendrilRole.equals(npc.getRoleName());
     }
 

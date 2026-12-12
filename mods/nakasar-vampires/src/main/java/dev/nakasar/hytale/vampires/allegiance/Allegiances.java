@@ -6,7 +6,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.asset.type.attitude.Attitude;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import dev.nakasar.hytale.vampires.domination.Dominations;
 
@@ -95,7 +95,7 @@ public final class Allegiances {
     /** Attitude de base du rôle de {@code source} envers {@code target} (groupes d'attitude du jeu). */
     private static boolean friendlyByRole(Ref<EntityStore> source, Ref<EntityStore> target,
                                           ComponentAccessor<EntityStore> accessor) {
-        NPCEntity npc = npc(source, accessor);
+        NPCComponent npc = npc(source, accessor);
         if (npc == null || !isNpc(target, accessor)) {
             return false;
         }
@@ -107,7 +107,7 @@ public final class Allegiances {
         return npc(ref, accessor) != null;
     }
 
-    private static NPCEntity npc(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
-        return ref != null && ref.isValid() ? accessor.getComponent(ref, NPCEntity.getComponentType()) : null;
+    private static NPCComponent npc(Ref<EntityStore> ref, ComponentAccessor<EntityStore> accessor) {
+        return ref != null && ref.isValid() ? accessor.getComponent(ref, NPCComponent.getComponentType()) : null;
     }
 }

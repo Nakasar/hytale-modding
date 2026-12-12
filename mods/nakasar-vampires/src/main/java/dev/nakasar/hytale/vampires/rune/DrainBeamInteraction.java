@@ -1,5 +1,6 @@
 package dev.nakasar.hytale.vampires.rune;
 
+import dev.nakasar.hytale.vampires.WorldTasks;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -76,7 +77,7 @@ public class DrainBeamInteraction extends SimpleInstantInteraction {
         step(buffer, target, caster, 0);
         for (int i = 1; i <= steps; i++) {
             int index = i;
-            world.scheduleAfter(() -> {
+            WorldTasks.after(world, () -> {
                 if (target.isValid() && caster.isValid()) {
                     step(world.getEntityStore().getStore(), target, caster, index);
                 }

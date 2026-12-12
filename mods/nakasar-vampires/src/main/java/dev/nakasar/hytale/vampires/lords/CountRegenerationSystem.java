@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.vampires.boss.RecentDamage;
 
 /**
@@ -25,7 +25,7 @@ public final class CountRegenerationSystem extends EntityTickingSystem<EntitySto
     public static final String COUNTESS_ROLE = "Nakasar_Vampire_Countess";
     public static final float HEALTH_PER_SECOND = 150f;
 
-    private static final Query<EntityStore> QUERY = Query.and(NPCEntity.getComponentType(), EntityStatMap.getComponentType());
+    private static final Query<EntityStore> QUERY = Query.and(NPCComponent.getComponentType(), EntityStatMap.getComponentType());
 
     @Override
     public Query<EntityStore> getQuery() {
@@ -40,7 +40,7 @@ public final class CountRegenerationSystem extends EntityTickingSystem<EntitySto
     @Override
     public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store,
                      CommandBuffer<EntityStore> buffer) {
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || !(COUNT_ROLE.equals(npc.getRoleName()) || COUNTESS_ROLE.equals(npc.getRoleName()))
                 || chunk.getComponent(index, DeathComponent.getComponentType()) != null
                 || !RecentDamage.mayHeal(chunk.getReferenceTo(index), store)) {

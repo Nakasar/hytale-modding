@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import dev.nakasar.hytale.fractals.arena.Carried;
 import dev.nakasar.hytale.fractals.arena.CrouchPickup;
 import dev.nakasar.hytale.fractals.boss.PinnedHealth;
@@ -200,7 +200,7 @@ final class Champion {
     /** Le captif `index` devient le point d'attache du vétéran : il y marche (état ReturnHome du rôle). */
     private void aim(Store<EntityStore> store, Ref<EntityStore> vet, int index) {
         veterans.put(vet, index);
-        NPCEntity npc = store.getComponent(vet, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(vet, NPCComponent.getComponentType());
         if (npc != null) {
             npc.setLeashPoint(Spawns.point(VolcanicLayout.CAPTIVES[index]));
         }
